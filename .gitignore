@@ -16,6 +16,9 @@
 !/ui-demo/references.js
 !/media/
 /media/*
-!/media/normcheck-demo.mp4
-!/media/normcheck-demo.vtt
-!/media/normcheck-demo-poster.png
+!/media/normcheck-partner-poster.png
+!/media/normcheck-partner.vtt
+!/media/normcheck-partner.mp4
+!/media/normcheck-builder-poster.png
+!/media/normcheck-builder.vtt
+!/media/normcheck-builder.mp4

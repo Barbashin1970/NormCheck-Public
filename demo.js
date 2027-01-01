@@ -32,3 +32,12 @@ function selectMode(mode) {
 for (const btn of document.querySelectorAll("[data-mode]")) {
   btn.addEventListener("click", () => selectMode(btn.dataset.mode));
 }
+
+// A second presentation never plays over the first.
+for (const video of document.querySelectorAll('.video-grid video')) {
+  video.addEventListener('play', () => {
+    for (const other of document.querySelectorAll('.video-grid video')) {
+      if (other !== video) other.pause();
+    }
+  });
+}
