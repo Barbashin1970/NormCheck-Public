@@ -393,3 +393,44 @@ main section[tabindex="-1"]:focus{outline:none}
  .video-item .video-heading{padding:20px;border-radius:16px}
  .video-item .video-card{border-radius:16px}
 }
+
+/* A recognizable guide and a small source-to-atom demonstration. */
+.hero-with-guide{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,24vw,300px);gap:30px;align-items:end}
+.hero-with-guide h1{font-size:clamp(48px,5.7vw,80px);line-height:1.02}
+.hero-with-guide .hero-bottom{display:grid;justify-items:start;gap:22px;align-items:start}
+.hero-with-guide .hero-bottom p{max-width:760px}
+.hero-guide{margin:0;min-width:0;align-self:end;text-align:center}
+.hero-guide img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;object-position:bottom center}
+.hero-guide figcaption{padding:10px 8px 0;display:grid;gap:2px;color:var(--muted);font-size:12px;line-height:1.3}
+.hero-guide figcaption strong{font-size:18px;color:var(--ink)}
+.norm-intro{padding:62px 0 0;scroll-margin-top:12px}
+.norm-intro .section-head h2{font-size:clamp(32px,4vw,48px);line-height:1.06;letter-spacing:-.04em}
+.norm-intro .section-head p{font-size:16px;line-height:1.55}
+.atom-case{margin-top:24px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:24px}
+.atom-context p{margin:6px 0 20px;color:var(--muted)}
+.atom-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.atom-card{padding:20px;border-radius:16px;border:1px solid var(--line);background:#f5f2e9;min-width:0}
+.atom-card h3{margin:8px 0;font-size:21px;line-height:1.2;letter-spacing:-.03em}
+.atom-card p{font-size:14px;color:var(--muted)}
+.atom-card a,.atom-foot a{display:inline-block;margin-top:8px;color:var(--accent);font-weight:650;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.atom-step{font-size:11px;letter-spacing:.11em;font-weight:750;color:var(--accent)}
+.atom-rule{background:#e2ebe2;border-color:#b7c9bd}
+.atom-rule dl{margin:8px 0 0;font-size:14px}
+.atom-rule dl div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;border-bottom:1px solid #cbd6cc;padding:5px 0}
+.atom-rule dl div:last-child{border:0}
+.atom-rule dt{color:var(--muted)}
+.atom-rule dd{margin:0;font-weight:640}
+.atom-rule dd strong{font-size:23px;line-height:1;color:var(--accent)}
+.atom-result{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.atom-result:last-child{border:0}
+.atom-bad{color:#924127}.atom-good{color:#176247}.atom-unknown{color:#735723}
+.atom-foot{margin:20px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
+.atom-foot strong{color:var(--ink)}
+.atom-disclaimer{margin-top:10px;font-size:12px;color:var(--muted)}
+.footer-guide{display:flex;align-items:center;gap:12px}
+.footer-guide img{width:72px;height:108px;object-fit:contain}
+.footer-guide div{display:grid;gap:4px}
+.footer-guide div span{font-size:12px;color:var(--muted)}
+.footer-guide .brand span{font-size:inherit;color:var(--accent)}
+@media(max-width:900px){.hero-with-guide{grid-template-columns:minmax(0,1fr) 210px;gap:18px}.hero-with-guide h1{font-size:clamp(43px,6vw,65px)}.atom-flow{grid-template-columns:1fr}.atom-card{padding:18px}.atom-rule dl div{grid-template-columns:105px minmax(0,1fr)}}
+@media(max-width:640px){.hero-with-guide{grid-template-columns:1fr;padding-top:40px}.hero-with-guide h1{font-size:clamp(40px,10vw,58px)}.hero-guide{display:flex;align-items:center;justify-content:center;gap:16px;text-align:left;background:#e6ece2;border-radius:18px;padding:8px 14px}.hero-guide img{width:124px;max-height:160px}.hero-guide figcaption{padding:0;max-width:155px}.norm-intro{padding-top:48px}.atom-case{padding:16px}.atom-flow{gap:10px}.atom-rule dl div{grid-template-columns:83px minmax(0,1fr)}.footer-guide img{width:60px;height:90px}}

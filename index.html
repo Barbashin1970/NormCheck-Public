@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f2e9"><link rel="icon" type="image/svg+xml" href="assets/normcheck-mark.svg"><title>NormCheck — доказательный паспорт изменений</title>
 <meta name="description" content="Концепция локального инструмента для доказательной сверки рабочей документации и контроля изменений.">
-<link rel="stylesheet" href="style.css?v=5edadcaf15d5">
+<link rel="stylesheet" href="style.css?v=10ba1734cd61">
 <script src="demo.js?v=29f43f3ab8de" defer></script>
 </head>
 <body>
@@ -18,11 +18,24 @@
 </div>
 </header>
 <main id="main">
-<section class="hero wrap" aria-labelledby="headline">
-<div class="eyebrow"><span class="dot"></span> УЧЕБНЫЙ ПРОЕКТ · ИНЖЕНЕРНАЯ ДОКУМЕНТАЦИЯ <span class="muted">/ КОНЦЕПЦИЯ 2027</span></div>
+<section class="hero wrap hero-with-guide" aria-labelledby="headline">
+<div class="hero-intro">
+<div class="eyebrow"><span class="dot"></span> ДЛЯ СТРОИТЕЛЕЙ И ПРОЕКТИРОВЩИКОВ <span class="muted">/ КОНЦЕПЦИЯ 2027</span></div>
 <h1 id="headline">Проверка изменений<br><em>в рабочей документации</em></h1>
 <div class="hero-bottom"><p>Главный инженер проекта (ГИП) получает новую редакцию РД после правок по замечаниям. Какие требования выполнены? Что осталось неисправленным? Какие смежные разделы нужно перепроверить? NormCheck — разрабатываемый сервис для ответа на эти вопросы без замены привычного ПО.</p><a class="button" href="#video">Выбрать видео <span aria-hidden="true">↓</span></a></div>
+</div>
+<figure class="hero-guide"><img src="assets/tim-engineer.webp" width="600" height="900" alt="Тим, тестировщик из FixLab, в строительной каске с ноутбуком"><figcaption><strong>Тим</strong><span>Инженер по качеству · проводник по проекту</span></figcaption></figure>
 </section>
+<section class="wrap norm-intro" id="atom-example" aria-labelledby="atom-title">
+<div class="section-head"><div class="eyebrow">ПРОСТО О ТЕХНОЛОГИИ</div><h2 id="atom-title">От ГОСТа к одному проверяемому требованию</h2><p>ГОСТ — документ по стандартизации. СП (свод правил; в строительстве также знакомы СНиП) содержит правила проектирования и строительства. Норма — отдельное требование. <strong>Атом Norm IR</strong> — его формализованная версия: когда правило применимо, что сравнивать и где искать доказательство.</p></div>
+<div class="atom-case"><div class="atom-context"><span class="mini-label">УЧЕБНЫЙ ПРИМЕР · ДОМ В СНТ · НОВОСИБИРСК</span><p>Представим отдельный вариант проекта с наружными стенами из автоклавного газобетона. Проверим марку морозостойкости блоков.</p></div>
+<div class="atom-flow">
+<article class="atom-card"><span class="atom-step">01 / ИСТОЧНИК</span><h3>ГОСТ 31360-2024</h3><p>Пункт 4.3.6.2 задаёт для блоков наружных стен нижнюю границу морозостойкости F25. В конкретном проекте расчётные условия могут требовать больше.</p><a href="https://protect.gost.ru/gost/details/e51e4bd7-2c0b-407b-9013-b5e9fca43e3f" target="_blank" rel="noopener">Карточка Росстандарта ↗</a></article>
+<article class="atom-card atom-rule"><span class="atom-step">02 / АТОМ НОРМЫ</span><dl><div><dt>Объект</dt><dd>Газобетонный блок наружной стены</dd></div><div><dt>Параметр</dt><dd>Морозостойкость</dd></div><div><dt>Условие</dt><dd><strong>F ≥ 25</strong></dd></div><div><dt>Основание</dt><dd>ГОСТ 31360-2024, п. 4.3.6.2</dd></div></dl></article>
+<article class="atom-card"><span class="atom-step">03 / ФАКТ И ВЫВОД</span><h3>Что указано в РД?</h3><div class="atom-result"><span>Редакция 1 · F15</span><strong class="atom-bad">× Ниже минимума</strong></div><div class="atom-result"><span>Редакция 2 · F25</span><strong class="atom-good">✓ Минимум выполнен</strong></div><div class="atom-result"><span>Марка не указана</span><strong class="atom-unknown">? Нужны данные</strong></div></article>
+</div>
+<p class="atom-foot"><strong>Зачем это нужно?</strong> Один раз формализуем и подтверждаем правило экспертом, затем алгоритм повторяемо сравнивает его с фактами в каждой редакции, показывает причину замечания и связанные документы. ИИ помогает извлекать кандидатов, но не подменяет проверку. <a href="https://sibyt.ru/static/docs/doc/gost-31360-24.pdf" target="_blank" rel="noopener">Текст ГОСТ, п. 4.3.6.2 ↗</a>.</p><p class="atom-disclaimer">Иллюстрация на условных данных, не нормативное заключение: применимость, более строгие требования к проекту и фактические характеристики материала должен подтвердить специалист. Выполнение одного атома не означает соответствия всей конструкции.</p>
+</div></section>
 <section class="wrap video-section" id="video" tabindex="-1" aria-labelledby="video-title">
 <div class="section-head"><div class="eyebrow">ДВА ВИДЕО · ДВА ВЗГЛЯДА НА ПРОЕКТ</div><h2 id="video-title">Как NormCheck поможет проектным командам</h2><p>На примере частного дома в СНТ Новосибирска: от новой редакции РД до доказательного паспорта. Выберите ролик в зависимости от вашей задачи.</p></div>
 <div class="video-grid">
@@ -156,5 +169,5 @@
 </section>
 <section class="wrap close"><div><div class="eyebrow">ПРОЕКТ NORMCHECK</div><h2>Как мог бы выглядеть пилот</h2><p>Макет интерфейса согласован. В гипотетическом пилоте проектная организация предоставила бы обезличенные пары редакций РД для сравнения с ручной проверкой. Рабочее ядро и подтверждение метрик впереди. Это демонстрация гипотетического пилота в рамках учебного проекта, не объявление о действующем инвестиционном предложении.</p></div><div class="close-links"><a class="button" href="ui-demo/index.html" target="_blank" rel="noopener">Открыть макет ↗</a></div></section>
 </main>
-<footer class="wrap footer"><a class="brand" href="#main">Norm<span>Check</span></a><span>Учебный некоммерческий проект для портфолио · Олег Барбашин · 2027</span><span><a href="mailto:barbashin1970@yandex.ru">barbashin1970@yandex.ru</a> · Не заключение экспертизы</span></footer>
+<footer class="wrap footer"><div class="footer-guide"><img src="assets/tim-engineer.webp" width="600" height="900" loading="lazy" alt="" aria-hidden="true"><div><a class="brand" href="#main">Norm<span>Check</span></a><span>Тим: проверяем, а не угадываем.</span></div></div><span>Учебный некоммерческий проект для портфолио · Олег Барбашин · 2027</span><span><a href="mailto:barbashin1970@yandex.ru">barbashin1970@yandex.ru</a> · Не заключение экспертизы</span></footer>
 </body></html>
