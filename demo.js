@@ -41,3 +41,64 @@ for (const video of document.querySelectorAll('.video-grid video')) {
     }
   });
 }
+
+// Chapter indicator follows native scrolling, rather than rewriting the URL.
+function initChapterNavigation() {
+  const header = document.querySelector('#site-header');
+  if (!header) return;
+  const nav = header.querySelector('#section-nav');
+  const toggle = header.querySelector('.nav-toggle');
+  const label = toggle.querySelector('.nav-toggle-label');
+  const chapters = [...nav.querySelectorAll('a[href^="#"]')].map(link => ({
+    link, section: document.getElementById(link.hash.slice(1))
+  })).filter(item => item.section);
+  const compact = matchMedia('(max-width:980px)');
+  let pending = false;
+  function setOpen(open, restoreFocus = false) {
+    header.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (restoreFocus) toggle.focus();
+  }
+  function updateChapter() {
+    pending = false;
+    const edge = header.getBoundingClientRect().bottom + 44;
+    let active = null;
+    // Links are in document order; retain the preceding chapter in between.
+    for (const chapter of chapters) {
+      if (chapter.section.getBoundingClientRect().top <= edge) active = chapter;
+    }
+    for (const chapter of chapters) {
+      if (chapter === active) chapter.link.setAttribute('aria-current', 'location');
+      else chapter.link.removeAttribute('aria-current');
+    }
+    label.textContent = active ? active.link.textContent : 'Меню';
+    toggle.setAttribute('aria-label', active ? 'Меню. Текущий раздел: ' + active.link.textContent : 'Открыть меню');
+  }
+  function scheduleUpdate() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(updateChapter);
+    }
+  }
+  header.classList.add('nav-enhanced');
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target) && header.classList.contains('nav-open')) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && header.classList.contains('nav-open')) setOpen(false, true);
+  });
+  compact.addEventListener('change', () => { setOpen(false); scheduleUpdate(); });
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+  window.addEventListener('hashchange', scheduleUpdate);
+  window.addEventListener('load', scheduleUpdate);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(scheduleUpdate).observe(document.querySelector('main'));
+  }
+  updateChapter();
+}
+initChapterNavigation();
