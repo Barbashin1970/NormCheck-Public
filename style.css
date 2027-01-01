@@ -380,3 +380,16 @@ html{scroll-padding-top:calc(var(--nav-height) + 10px)}
 /* Anchor destinations are programmatic focus targets, not interactive controls.
    The chapter indicator supplies the visible location; keyboard links retain focus rings. */
 main section[tabindex="-1"]:focus{outline:none}
+
+/* Text and video player are deliberately separate surfaces. */
+.video-grid{gap:26px;margin-top:30px}
+.video-item{display:flex;flex-direction:column;gap:14px;min-width:0}
+.video-item .video-heading{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.video-item .video-card{margin:0;border-radius:20px;flex:none}
+.video-item .video-card video{border-radius:0}
+@media(max-width:820px){
+ .video-grid{gap:28px;margin-top:20px}
+ .video-item{gap:10px}
+ .video-item .video-heading{padding:20px;border-radius:16px}
+ .video-item .video-card{border-radius:16px}
+}
