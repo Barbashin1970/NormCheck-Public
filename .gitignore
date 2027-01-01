@@ -12,6 +12,8 @@
 !/ui-demo/
 /ui-demo/*
 !/ui-demo/index.html
+!/ui-demo/hotel.js
+!/ui-demo/references.js
 !/media/
 /media/*
 !/media/normcheck-demo.mp4
