@@ -1,0 +1,19 @@
+# Deny by default. Allow only the approved static showcase files.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/style.css
+!/demo.js
+!/assets/
+/assets/*
+!/assets/normcheck-mark.svg
+!/ui-demo/
+/ui-demo/*
+!/ui-demo/index.html
+!/media/
+/media/*
+!/media/normcheck-demo.mp4
+!/media/normcheck-demo.vtt
+!/media/normcheck-demo-poster.png
