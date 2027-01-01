@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f5f2e9"><link rel="icon" type="image/svg+xml" href="assets/normcheck-mark.svg"><title>NormCheck — доказательный паспорт изменений</title>
 <meta name="description" content="Концепция локального инструмента для доказательной сверки рабочей документации и контроля изменений.">
 <link rel="stylesheet" href="fonts/fonts.css?v=d00f677f3fbe">
-<link rel="stylesheet" href="style.css?v=39668a0b23bd">
+<link rel="stylesheet" href="style.css?v=ceadf61dd91a">
 <script src="demo.js?v=29f43f3ab8de" defer></script>
 </head>
 <body>
@@ -14,7 +14,7 @@
 <div class="wrap nav">
 <a class="brand" href="#main" aria-label="NormCheck — в начало"><img class="brand-mark" src="assets/normcheck-mark.svg" width="38" height="38" alt="">Norm<span>Check</span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="section-nav"><span class="nav-toggle-label">Меню</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<nav id="section-nav" aria-label="Разделы страницы"><a href="#video">Видео</a><a href="#demo">Демо</a><a href="#core">Ядро</a><a href="#market">Сравнение</a><a href="#pricing">Стоимость</a><a href="#investment">Партнёрам</a><a class="nav-mobile-cta" href="ui-demo/index.html" target="_blank" rel="noopener">Интерфейс ↗</a></nav>
+<nav id="section-nav" aria-label="Разделы страницы"><a href="#scenarios">Сценарии</a><a href="#video">Видео</a><a href="#demo">Демо</a><a href="#core">Ядро</a><a href="#market">Сравнение</a><a href="#pricing">Стоимость</a><a href="#investment">Партнёрам</a><a class="nav-mobile-cta" href="ui-demo/index.html" target="_blank" rel="noopener">Интерфейс ↗</a></nav>
 <a class="nav-cta" href="ui-demo/index.html" target="_blank" rel="noopener">Интерфейс ↗</a>
 </div>
 </header>
@@ -22,10 +22,19 @@
 <section class="hero wrap hero-with-guide" aria-labelledby="headline">
 <div class="hero-intro">
 <div class="eyebrow"><span class="dot"></span> ДЛЯ СТРОИТЕЛЕЙ И ПРОЕКТИРОВЩИКОВ <span class="muted">/ КОНЦЕПЦИЯ 2027</span></div>
-<h1 id="headline">Проверка изменений<br><em>в рабочей документации</em></h1>
-<div class="hero-bottom"><p>Главный инженер проекта (ГИП) получает новую редакцию РД после правок по замечаниям. Какие требования выполнены? Что осталось неисправленным? Какие смежные разделы нужно перепроверить? NormCheck — разрабатываемый сервис для ответа на эти вопросы без замены привычного ПО.</p><a class="button" href="#video">Выбрать видео <span aria-hidden="true">↓</span></a></div>
+<h1 id="headline">Проверка изменений<br><em>в строительном проекте</em></h1>
+<div class="hero-bottom"><p>Когда выходит новая РД, меняется график работ или обновляются ГОСТ и СП, инженеру приходится заново проверять последствия. NormCheck — разрабатываемый сервис, который выделяет изменения, связывает их с требованиями и показывает доказательства без замены привычного ПО.</p><a class="button" href="#scenarios">Посмотреть сценарии <span aria-hidden="true">↓</span></a></div>
 </div>
 <figure class="hero-guide"><img src="assets/tim-engineer.webp" width="600" height="900" alt="Тим, тестировщик из FixLab, в строительной каске с ноутбуком"><figcaption><strong>Тим</strong><span>Инженер по качеству · проводник по проекту</span></figcaption></figure>
+</section>
+<section class="wrap use-cases" id="scenarios" tabindex="-1" aria-labelledby="scenarios-title">
+<div class="section-head"><div class="eyebrow">ТРИ ОСНОВНЫХ СЦЕНАРИЯ</div><h2 id="scenarios-title">Документы, графики и нормы</h2><p>Один доказательный подход: сравниваем две редакции, выделяем изменения и их последствия, показываем основания и вопросы для инженера. Не заменяем САПР, систему планирования или нормативную библиотеку.</p></div>
+<div class="use-grid scenario-grid">
+<article class="scenario-card" data-scenario="documents"><span class="road-label"><i></i>01 · P0 / P2</span><h3>Что изменилось в РД или ИД?</h3><div class="scenario-pairs"><div><b>Вход</b><p>Задание, две редакции рабочей или исполнительной документации. Сначала электронные DOCX/PDF; затем бумажные листы или сканы.</p></div><div><b>Результат</b><p>Что исправлено, что осталось, какие разделы затронуты и где не хватает доказательств. Для сканов — OCR (распознавание текста) с привязкой к листу и ручной сверкой.</p></div></div><p class="scenario-sample"><strong>Пример:</strong> материал стены заменён; КР, спецификация и расчёты требуют повторной проверки.</p><span class="scenario-stage">P0: электронная РД · P2: OCR отдельных сканов и профиль ИД</span><a class="button" href="ui-demo/index.html?project=snt#audit" target="_blank" rel="noopener">Паспорт СНТ ↗</a></article>
+<article class="scenario-card" data-scenario="schedule"><span class="road-label">02 · P1b / P2</span><h3>Что изменилось в графике Plan-R?</h3><div class="scenario-pairs"><div><b>Вход</b><p>Две выгрузки графика (базовая и текущая версии), ID работ, даты, длительности, связи и календарь.</p></div><div><b>Результат</b><p>Добавленные, удалённые и изменённые работы, сдвиги сроков и зависимости, затронутые РД/ИД. Нарушение только при известном ограничении, не при любом сдвиге.</p></div></div><p class="scenario-sample"><strong>Пример:</strong> интервал между выдачей расчёта и началом работ уменьшился; инженер проверяет условие и согласует действия.</p><span class="scenario-stage">P1b: XER · P1c: XML · P2: разрешённый API</span><a class="button" href="ui-demo/index.html?project=hotel#schedule" target="_blank" rel="noopener">График гостиницы ↗</a></article>
+<article class="scenario-card" data-scenario="standards"><span class="road-label">03 · P1a</span><h3>Что изменилось в ГОСТ или СП?</h3><div class="scenario-pairs"><div><b>Вход</b><p>Старая и новая редакции государственного нормативного документа, версия источника и ранее утверждённые атомарные требования.</p></div><div><b>Результат</b><p>Перечень добавленных, изменённых и отменённых атомов, затронутые проверки и очередь согласования. Сохраняем старый снимок для исторического аудита.</p></div></div><p class="scenario-sample"><strong>Пример:</strong> изменился критерий; выделяем разницу и связанные правила, не перезаписываем прежние проекты.</p><span class="scenario-stage">P1a: семантический diff · P1c: внешние карточки</span><a class="button" href="ui-demo/index.html?project=snt#norms" target="_blank" rel="noopener">Сравнение редакций ↗</a></article>
+</div>
+<p class="scenario-disclaimer">Доступные ссылки ведут к учебным иллюстрациям. OCR, автоматическое сравнение графиков и обновление норм — проектируемые функции; фактическая интеграция и качество ещё не подтверждены. Комплектность документов и инженерные решения остаются отдельными проверяемыми задачами.</p>
 </section>
 <section class="wrap norm-intro" id="atom-example" aria-labelledby="atom-title">
 <div class="section-head"><div class="eyebrow">ПРОСТО О ТЕХНОЛОГИИ</div><h2 id="atom-title">От ГОСТа к одному проверяемому требованию</h2><p>ГОСТ — документ по стандартизации. СП (свод правил; в строительстве также знакомы СНиП) содержит правила проектирования и строительства. Норма — отдельное требование. <strong>Атом Norm IR</strong> — его формализованная версия: когда правило применимо, что сравнивать и где искать доказательство.</p></div>
@@ -63,14 +72,6 @@
 </div>
 <div class="addition"><div><span class="mini-label">КАК ВСТРАИВАЕТСЯ NORMCHECK</span><h3>Дополнительный сервис, а не замена вашего ПО</h3><p>Инженер продолжает работать в привычных редакторах, САПР и системе управления проектами. NormCheck получает файлы документов и выдаёт проверяемый паспорт изменений. Не нужно переносить весь проект в новую систему.</p></div><div class="interop"><span>Привычное ПО</span><span class="interop-arrow" aria-hidden="true">→</span><span class="interop-core">NormCheck<br><small>Сервис проверки</small></span><span class="interop-arrow" aria-hidden="true">→</span><span>Ведомость замечаний<br><small>JSON / CSV / HTML</small></span></div><p class="interop-format"><b>Первые форматы:</b> DOCX, Markdown, текстовый PDF (P0). <b>Далее:</b> XER / XML для графиков (P1), API и дополнительные форматы (P2 по согласованию). Облачный SaaS — целевая коммерческая модель после локального пилота, соглашений о данных и проверок безопасности.</p></div>
 </section>
-<section class="wrap use-cases" id="scenarios">
-<div class="section-head"><div class="eyebrow">02 / СЦЕНАРИИ, КОТОРЫЕ ХОТИМ УЛУЧШИТЬ</div><h2>Что приходится<br>перепроверять инженеру</h2><p>По открытым описаниям аналогов некоторые элементы этих сценариев уже поддержаны. Нам нужно доказать, что их объединение в одном воспроизводимом паспорте даёт более удобный и экономичный результат.</p></div>
-<div class="use-grid">
-<article><span class="road-label"><i></i>P0 · Первый сценарий</span><h3>ГИП принимает исправленную РД</h3><p><b>Вход:</b> утверждённое задание, РД до и после правок. <b>Задача:</b> закрыть только подтверждённые замечания, увидеть новые и отправить затронутые разделы на перепроверку.</p></article>
-<article><span class="road-label"><i></i>P0 · Первый сценарий</span><h3>Нормоконтролёр проверяет основание</h3><p><b>Вход:</b> утверждённый профиль требований и факты из документа. <b>Задача:</b> получить пункт нормы, место в РД, редакцию, критерий и причину результата. При недостатке сведений — запрос, а не домысел.</p></article>
-<article><span class="road-label">P1 · Расширение</span><h3>Методолог обновляет ГОСТ или СП</h3><p><b>Вход:</b> две редакции нормативного документа. <b>Задача:</b> выделить изменённые атомарные условия, выделить неподдерживаемые изменения для решения специалиста и сохранить историческую версию.</p></article>
-<article><span class="road-label">P1 / P2 · Расширение</span><h3>Инженер ПТО уточняет состав комплекта</h3><p><b>Вход:</b> РД / ИД и контекст объекта. <b>Задача:</b> получить перечень необходимых документов, разделить обязательное и желательное и понять, каких доказательств не хватает.</p></article>
-</div></section>
 <section class="wrap demo" id="demo" tabindex="-1" aria-labelledby="demo-title">
 <div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="window">
@@ -154,7 +155,7 @@
 
 </div></section>
 <section class="wrap section roadmap" id="roadmap"><div class="section-head"><div class="eyebrow">08 / ПЛАН РАЗРАБОТКИ</div><h2>Что появится в версиях<br>P0, P1 и P2</h2></div>
-<div class="roadmap-grid"><article><span class="road-label"><i></i>P0 · Следующий шаг</span><h3>Проверка двух редакций РД</h3><p>12–20 условий, две редакции, независимая оценка. Локальный Python, JSON/YAML, веб-интерфейс.</p></article><article><span class="road-label">P1 · Планируется</span><h3>Изменения норм и графиков</h3><p>Версии ГОСТ и СП, затронутые атомы, импорт учебных графиков и локальный ИИ-конструктор документов.</p></article><article><span class="road-label">P2 · Планируется</span><h3>Комплектность и интеграции</h3><p>Комплектность ПД/РД/ИД, отраслевые профили, интеграции с разрешёнными источниками и системами управления проектами.</p></article></div>
+<div class="roadmap-grid"><article><span class="road-label"><i></i>P0 · Следующий шаг</span><h3>Проверка двух редакций РД</h3><p>12–20 условий, две редакции, независимая оценка. Локальный Python, JSON/YAML, веб-интерфейс.</p></article><article><span class="road-label">P1 · Планируется</span><h3>Изменения норм и графиков</h3><p>Версии ГОСТ и СП, затронутые атомы, импорт учебных графиков и локальный ИИ-конструктор документов.</p></article><article><span class="road-label">P2 · Планируется</span><h3>Комплектность и интеграции</h3><p>Комплектность ПД/РД/ИД, OCR согласованных типов сканов, отраслевые профили, интеграции с разрешёнными источниками и системами управления проектами.</p></article></div>
 </section>
 <section class="wrap close"><div><div class="eyebrow">ПРОЕКТ NORMCHECK</div><h2>Как мог бы выглядеть пилот</h2><p>Макет интерфейса согласован. В гипотетическом пилоте проектная организация предоставила бы обезличенные пары редакций РД для сравнения с ручной проверкой. Рабочее ядро и подтверждение метрик впереди. Это демонстрация гипотетического пилота в рамках учебного проекта, не объявление о действующем инвестиционном предложении.</p></div><div class="close-links"><a class="button" href="ui-demo/index.html" target="_blank" rel="noopener">Открыть макет ↗</a></div></section>
 </main>
